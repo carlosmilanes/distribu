@@ -2,10 +2,7 @@
 
 Open tasks, highest priority first. Delete a task when it's done.
 
-- [ ] **Fix the issues in the empty-state view** ("No Distribus Here" / "Create Distribu"): Carlos to list what's wrong. Pressing Enter in the name field doesn't submit the form (only the "Let's go!" button does); check whether that's one of them. To see this view again after creating a distribu, use an empty browser profile or clear the site's data.
-  - [ ] **Finish and adopt `useMorph`** (`app/motion/use-morph.ts`, branch `container-morph`): hook returning `{ layoutId, transition }` (generated id, preset from `app/motion/presets.ts`), spread onto both components' Motion elements. `StartButton` already uses it. The `ComponentMorpher` idea is archived (`archive/component-morpher`, see `archive.md`). The second use case is the reserve card expand in `reserves-list.tsx`: press/long-press/drag gesture handling is already there (`useReserveGestures`); still needs the actual expand morph wired up via `useMorph`.
-  - [ ] **Review the button-to-form morph in `start-button.tsx`**: make the transformation more subtle (now via `useMorph` with `layoutTransitions.springy`).
-  - [ ] **Overhaul the whole `distribus` UI**: open the last opened distribu directly, skipping the distribu manager. No manager view; the open distribu gets a dropdown to switch to another one when the user has more than one.
+- [ ] **Overhaul the whole `distribus` UI**: open the last opened distribu directly, skipping the distribu manager. No manager view; the open distribu gets a dropdown to switch to another one when the user has more than one.
 
 - [ ] **Add a real migration strategy for the in-browser database**: `data/database/entry.ts` creates the tables only if `distribus` is missing, and only from migration `0000_rich_vision.sql`. Future schema changes won't be applied to existing browsers. Replace with versioned migrations that run on startup.
 
