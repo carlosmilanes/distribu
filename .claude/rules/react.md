@@ -119,6 +119,11 @@ type SecondSubComponentProps = {
 - Prefix event handlers with "handle" (handleClick, handleSubmit).
 - Use kebab-case naming for component files.
 
+## Icons
+
+- Always import icons from `app/components/icons.tsx` using their aliased names (e.g. `CloseIcon`, not `XMarkIcon`). Never import directly from `@heroicons/react` in components.
+- If a needed icon isn't in `icons.tsx` yet, add it there first, then import the alias.
+
 ## Accessibility
 
 - Ensure accessibility compliance.
