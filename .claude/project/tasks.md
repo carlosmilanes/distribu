@@ -2,7 +2,16 @@
 
 Open tasks, highest priority first. Delete a task when it's done.
 
+- [ ] Fix `distribu-header.tsx`.
+    - [ ] Rename to "Header".
+    - [ ] Fix DistribuSwitcher.
+        - [ ] Remove 'Options' behavior from it.
+
+- [ ] **Remove manual addition paradigm**: update UI to reflect the paradigm change of incomes and uses always being automatically added (no '+' or 'use' buttons, etc.).
+    - [ ] Update data models accordingly.
+
 - [ ] **Design Overhaul**: explore new design paradigms for the app.
+    - [ ] Tidy up `designer` skill. It needs to read from a `design.md` containing my design preferences.
 
 - [ ] **Add a real migration strategy for the in-browser database**: `data/database/entry.ts` creates the tables only if `distribus` is missing, and only from migration `0000_rich_vision.sql`. Future schema changes won't be applied to existing browsers. Replace with versioned migrations that run on startup.
 
