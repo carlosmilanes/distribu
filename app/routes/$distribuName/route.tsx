@@ -4,7 +4,7 @@ import { FundsManager } from './funds-manager';
 import { slugToDisplayName, createSlug } from '@/app/utils/slug';
 import { mockFundsData, mockReserves } from '@/data/mockData';
 import { ReservesList } from './reserves-list';
-import { FundsProvider } from '@/app/contexts/funds-context';
+import { FundsContextProvider } from '@/app/contexts/funds-context';
 import { DistribuHeader } from './distribu-header';
 import { createDistribu } from '@/data/database/mutations/distribus';
 import { getDistribus } from '@/data/database/queries/distribus';
@@ -54,13 +54,13 @@ export async function clientLoader({ params }: Route.LoaderArgs) {
 
 export default function Distribu({ loaderData }: Route.ComponentProps) {
   return (
-    <FundsProvider fundsStatus={loaderData.fundsData.status}>
+    <FundsContextProvider fundsStatus={loaderData.fundsData.status}>
       <DistribuHeader
         distribuName={loaderData.displayName}
         otherDistribus={loaderData.otherDistribus}
       />
       <ReservesList reserves={loaderData.reserves} />
       <FundsManager fundsData={loaderData.fundsData} />
-    </FundsProvider>
+    </FundsContextProvider>
   );
 }

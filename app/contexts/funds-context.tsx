@@ -7,7 +7,7 @@ import type { FundsStatus } from '@/data/types';
  * @param fundsStatus - The funds status data to provide
  * @param children - Child components that can access the funds context
  */
-export function FundsProvider({ fundsStatus, children }: FundsProviderProps) {
+export function FundsContextProvider({ fundsStatus, children }: FundsContextProviderProps) {
   return <FundsContext value={fundsStatus}>{children}</FundsContext>;
 }
 
@@ -33,7 +33,7 @@ export function useFunds(): FundsStatus {
   return context;
 }
 
-type FundsProviderProps = {
+type FundsContextProviderProps = {
   fundsStatus: FundsStatus;
   children: React.ReactNode;
 };
