@@ -4,7 +4,7 @@ import { createDistribu } from '@/data/database/mutations/distribus';
 import { getDistribus } from '@/data/database/queries/distribus';
 import { createSlug } from '@/app/utils/slug';
 import { getLastOpenedDistribuSlug } from '@/app/utils/last-opened-distribu';
-import { EmptyManager } from './empty-manager';
+import { EmptyState } from './empty-state';
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -47,5 +47,5 @@ export async function clientLoader() {
 }
 
 export default function Index() {
-  return <EmptyManager />;
+  return <EmptyState />;
 }

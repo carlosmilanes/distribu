@@ -1,4 +1,4 @@
-import { PlusIcon } from '@heroicons/react/24/outline';
+import { AddIcon } from '@/app/components/icons';
 import {
   borderRadius,
   colors,
@@ -15,12 +15,11 @@ import { motion } from 'motion/react';
 import { useMorph, type MorphProps } from '@/app/motion/use-morph';
 
 /**
-Large, prominent button for creating a new distribu.
-Morphs into the creation form when pressed, and back when dismissed.
+Launches the distribu-creation flow: a prominent button that morphs into the creation form when pressed, and back when dismissed.
 Both states share the animated "dancing lights" background and the morph props from `useMorph`.
 */
-export function StartButton() {
-  const { isPressed, handlePress, handleDismiss } = useStartButton();
+export function DistribuLauncher() {
+  const { isPressed, handlePress, handleDismiss } = useDistribuLauncher();
   const morph = useMorph();
 
   return isPressed ? (
@@ -34,7 +33,7 @@ export function StartButton() {
 Tracks whether the creation form is open.
 Returns the state plus handlers to open and close it.
 */
-function useStartButton() {
+function useDistribuLauncher() {
   const [isPressed, setIsPressed] = useState(false);
 
   return {
@@ -81,7 +80,7 @@ Plus icon and label of the creation button.
 function ButtonContent() {
   return (
     <div {...style(styles.buttonContent)}>
-      <PlusIcon aria-hidden {...style(styles.plusIcon)} />
+      <AddIcon aria-hidden {...style(styles.addIcon)} />
       Create Distribu
     </div>
   );
@@ -210,7 +209,7 @@ const styles = create({
     zIndex: 2,
   },
 
-  plusIcon: {
+  addIcon: {
     // size
     width: fontSizes.xxl,
     height: fontSizes.xxl,
