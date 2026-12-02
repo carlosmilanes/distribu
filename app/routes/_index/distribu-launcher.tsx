@@ -8,7 +8,7 @@ import {
 import { create, props as style, keyframes } from 'stylex';
 import { elevation, reactiveElevation } from '@/app/styles/elevations.stylex';
 import { useState } from 'react';
-import { DistribuCreationForm } from './distribu-creation-form';
+import { DistribuCreationForm } from '@/app/components/distribu-creation-form';
 import { useDismiss } from '@/app/hooks/event-listeners/use-dismiss';
 import { MotionButton } from '@/app/components/buttons/motion-button';
 import { motion } from 'motion/react';

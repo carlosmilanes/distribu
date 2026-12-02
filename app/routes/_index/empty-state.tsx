@@ -5,7 +5,7 @@ import {
   fontWeights,
 } from '@/app/styles/vars.stylex';
 import { create, props } from 'stylex';
-import { StartButton } from '@/app/routes/distribus/components/start-button';
+import { StartButton } from './start-button';
 import { layoutTransitions } from '@/app/motion/presets';
 import { LayoutGroup, motion } from 'motion/react';
 

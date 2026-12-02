@@ -2,7 +2,7 @@
 
 Open tasks, highest priority first. Delete a task when it's done.
 
-- [ ] **Overhaul the whole `distribus` UI**: open the last opened distribu directly, skipping the distribu manager. No manager view; the open distribu gets a dropdown to switch to another one when the user has more than one.
+- [ ] **Design Overhaul**: explore new design paradigms for the app.
 
 - [ ] **Add a real migration strategy for the in-browser database**: `data/database/entry.ts` creates the tables only if `distribus` is missing, and only from migration `0000_rich_vision.sql`. Future schema changes won't be applied to existing browsers. Replace with versioned migrations that run on startup.
 
