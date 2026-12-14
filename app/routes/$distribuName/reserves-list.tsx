@@ -170,6 +170,8 @@ function UseButton() {
 
 const styles = create({
   reservesList: {
+    // space below the sticky header
+    paddingTop: fixedSizes.s4,
     display: 'flex',
     flexDirection: 'column',
     gap: fixedSizes.s3,

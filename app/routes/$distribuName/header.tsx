@@ -10,11 +10,7 @@ import {
 import { PrimaryText } from "@/app/components/text/primary-text";
 import { Button } from "@/app/components/core/button";
 import { Modal } from "@/app/components/core/modal";
-import {
-  AddIcon,
-  SettingsIcon,
-  SwitchIcon,
-} from "@/app/components/icons";
+import { AddIcon, SettingsIcon, SwitchIcon } from "@/app/components/icons";
 import { DistribuCreationForm } from "@/app/components/distribu-creation-form";
 import { elevation } from "@/app/styles/elevations";
 import { glass } from "@/app/styles/materials";
@@ -22,23 +18,47 @@ import { create, props as style } from "stylex";
 import {
   borderRadius,
   colors,
+  filters,
   fixedSizes,
   fontSizes,
   zIndices,
 } from "@/app/styles/vars.stylex";
 
 /**
-Sticky top bar with the distribu switcher and the settings button.
+Sticky top bar with the distribu switcher and the settings button, on a frosted glass backdrop with a thin glass edge.
 */
 export function Header({ distribuName, otherDistribus }: Props) {
   return (
-    <div {...style(styles.header)}>
+    <GlassyContainer>
       <DistribuSwitcher
         distribuName={distribuName}
         otherDistribus={otherDistribus}
       />
       <DistribuSettings />
-    </div>
+    </GlassyContainer>
+  );
+}
+
+/**
+Sticky header bar that renders its children on top of two decorative glass layers.
+
+The backdrop is twice as tall as the header and masked to its height, so the blur also samples content just below the header. Its gradient hides the flicker of content leaving the viewport. The edge is a separate hairline below the header with its own filter, mimicking the thickness of a glass pane.
+
+The layers are separate elements, not styles on the header itself, because the mask would otherwise clip the children. They sit behind the content inside the header's stacking context.
+*/
+function GlassyContainer({ children }: GlassyContainerProps) {
+  return (
+    <header {...style(styles.header)}>
+      <div
+        aria-hidden
+        {...style(glass.regular, styles.backdrop)}
+      />
+      <div
+        aria-hidden
+        {...style(styles.edge)}
+      />
+      {children}
+    </header>
   );
 }
 
@@ -125,14 +145,51 @@ type OtherDistribu = {
   slug: string;
 };
 
-const iconSize = fixedSizes.m2;
+type GlassyContainerProps = {
+  children: React.ReactNode;
+};
+
+const iconSize = fixedSizes.m1;
 const menuIconSize = fixedSizes.m1;
+const edgeThickness = "1.5px";
 
 const styles = create({
+  backdrop: {
+    // box
+    // fades the header from the page background into the glass
+    backgroundImage: `linear-gradient(to bottom, ${colors.background}, transparent 50%)`,
+
+    // layout
+    position: "absolute",
+    inset: 0,
+    height: "200%",
+    zIndex: zIndices.behind,
+
+    // effects
+    // keeps only the top half, which is the header's own height
+    maskImage: "linear-gradient(to bottom, black 50%, transparent 50%)",
+    // the masked-out half must not swallow clicks
+    pointerEvents: "none",
+  },
+  edge: {
+    // layout
+    position: "absolute",
+    inset: 0,
+    height: "100%",
+    zIndex: zIndices.behind,
+
+    // effects
+    backdropFilter: `blur(8px) ${filters.glassEdgeBrightness}`,
+    maskImage: `linear-gradient(to bottom, black ${edgeThickness}, transparent ${edgeThickness})`,
+    // sits right under the header
+    transform: "translateY(100%)",
+    pointerEvents: "none",
+  },
   header: {
     // box
-    padding: fixedSizes.s4,
-    backgroundImage: `linear-gradient(to bottom, ${colors.background} 60%, transparent)`,
+    paddingBlock: fixedSizes.s2,
+    paddingInline: fixedSizes.s4,
+    boxShadow: "0 1px 2px rgb(0 0 0 / 0.03), 0 4px 16px -4px rgb(0 0 0 / 0.06)",
 
     // layout
     display: "flex",

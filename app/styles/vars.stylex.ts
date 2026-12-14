@@ -109,6 +109,15 @@ export const colors = defineVars({
   gray4: { default: '#D1D1D6', [DARK]: '#3A3A3C' },
 });
 
+/** Backdrop filters that differ between light and dark mode. */
+export const filters = defineVars({
+  // brightens in dark mode so the glass edge pops, dims slightly in light mode
+  glassEdgeBrightness: {
+    default: 'brightness(0.96)',
+    [DARK]: 'brightness(1.2)',
+  },
+});
+
 /** Colors that stay the same in light and dark mode. */
 export const fixedColors = defineConsts({
   white: '#FFFFFF',

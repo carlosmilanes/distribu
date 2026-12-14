@@ -1,10 +1,14 @@
-import { create } from 'stylex';
-import { colors } from './vars.stylex';
+import { create } from "stylex";
+import { colors } from "./vars.stylex";
 
 export const glass = create({
+  /** Frosted surface look */
   regular: {
+    // box
     backgroundColor: colors.regularGlass,
-    backdropFilter: 'blur(20px)',
-    // border: `0.5px solid ${colors.gray3}`,
+
+    // effects
+    // saturate counters the washed-out look blur gives to colors
+    backdropFilter: "blur(16px) saturate(140%)",
   },
 });
