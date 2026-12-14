@@ -3,15 +3,17 @@
 Open tasks, highest priority first. Delete a task when it's done.
 
 - [ ] Fix `distribu-header.tsx`.
-    - [ ] Rename to "Header".
     - [ ] Fix DistribuSwitcher.
-        - [ ] Remove 'Options' behavior from it.
+        - [ ] Improve Switcher styles
+        - [ ] Fix distribu creation modal
+        - [ ] Fix animations
 
-- [ ] **Remove manual addition paradigm**: update UI to reflect the paradigm change of incomes and uses always being automatically added (no '+' or 'use' buttons, etc.).
-    - [ ] Update data models accordingly.
+- [ ] Study Options API migration to React Aria solutions in branch 'options-to-menu-trigger'
 
 - [ ] **Design Overhaul**: explore new design paradigms for the app.
     - [ ] Tidy up `designer` skill. It needs to read from a `design.md` containing my design preferences.
+    - [ ] **Remove manual addition paradigm**: update UI to reflect the paradigm change of incomes and uses always being automatically added (no '+' or 'use' buttons, etc.).
+        - [ ] Update data models accordingly.
 
 - [ ] **Add a real migration strategy for the in-browser database**: `data/database/entry.ts` creates the tables only if `distribus` is missing, and only from migration `0000_rich_vision.sql`. Future schema changes won't be applied to existing browsers. Replace with versioned migrations that run on startup.
 
@@ -24,3 +26,5 @@ Open tasks, highest priority first. Delete a task when it's done.
 - [ ] **Replace mock data on the distribu page**: `app/routes/distribus_.$distribuName/route.tsx` imports `data/mockData.ts`, so a new distribu shows made-up reserves and funds. Confirm and wire it to the database queries.
 
 - [ ] **Deprecate Tailwind 4**: `tailwindcss` and `@tailwindcss/vite` are only used for base styles in `app/app.css` (`@theme` font, `@apply` on `html`/`body`) and utility classes in the error boundary in `app/root.tsx`. Migrate those to StyleX, then remove both packages and the vite plugin.
+
+- [ ] **Migrate `reactiveElevation` to the new StyleX pseudo-class syntax** [M]: `app/styles/elevations.ts` uses top-level `':hover'` / `':active'` blocks, which `@stylexjs/no-legacy-contextual-styles` and `valid-styles` flag (12 lint errors). Nest the conditions per property instead, e.g. `scale: { default: null, ':hover': 1.02, ':active': 0.98 }`, also inside `::before` / `::after`. Add `':active'` to the `transition` objects to keep the fast timing while pressed, then check hover/press in the browser.
