@@ -12,7 +12,7 @@ import {
   elevation,
   reactiveElevation,
   lightReflection,
-} from '@/app/styles/elevations.stylex';
+} from '@/app/styles/elevations';
 import {
   colors,
   borderRadius,

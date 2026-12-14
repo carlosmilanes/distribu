@@ -7,7 +7,7 @@ import {
 import { create, props as style, type StyleXStyles } from 'stylex';
 import { colors, borderRadius, dynamicSizes } from '@/app/styles/vars.stylex';
 import { CloseButton } from '../buttons/close-button';
-import { elevation } from '@/app/styles/elevations.stylex';
+import { elevation } from '@/app/styles/elevations';
 
 // TODO: provide for Motion animations or just 'morphing' animations from 'trigger' for that matter
 

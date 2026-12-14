@@ -10,7 +10,7 @@ import {
 import {
   lightReflection,
   reactiveElevation,
-} from '@/app/styles/elevations.stylex';
+} from '@/app/styles/elevations';
 
 export function IconTextButton({
   children,

@@ -62,8 +62,6 @@ export const colors = defineVars({
   // text
   text: { default: '#000000', [DARK]: '#FFFFFF' },
 
-  whiteText: '#FFFFFF',
-
   secondaryText: {
     default: 'rgba(60, 60, 67, 0.6)',
     [DARK]: 'rgba(235, 235, 245, 0.6)',
@@ -109,6 +107,11 @@ export const colors = defineVars({
   gray2: { default: '#AEAEB2', [DARK]: '#636366' },
   gray3: { default: '#C7C7CC', [DARK]: '#48484A' },
   gray4: { default: '#D1D1D6', [DARK]: '#3A3A3C' },
+});
+
+/** Colors that stay the same in light and dark mode. */
+export const fixedColors = defineConsts({
+  white: '#FFFFFF',
 });
 
 export const fixedSizes = defineConsts({

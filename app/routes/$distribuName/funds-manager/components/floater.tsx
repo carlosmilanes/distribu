@@ -1,15 +1,15 @@
 import { motion, type PanInfo } from 'motion/react';
 import { create, props as style } from 'stylex';
 import {
+  breakpoints,
   colors,
   borderRadius,
   dynamicSizes,
   fixedSizes,
   zIndices,
 } from '@/app/styles/vars.stylex';
-import { reactiveElevation } from '@/app/styles/elevations.stylex';
-import type { Medium } from '@/app/styles/breakpoints.stylex';
-import { glass } from '@/app/styles/materials.stylex';
+import { reactiveElevation } from '@/app/styles/elevations';
+import { glass } from '@/app/styles/materials';
 
 export function Floater({ isExpanded, setIsExpanded, children }: FloaterProps) {
   function handleDragUp(
@@ -54,8 +54,6 @@ type FloaterProps = {
   children: React.ReactNode;
 };
 
-const MEDIUM: Medium = '@media (min-width: 48rem)';
-
 const styles = create({
   base: {
     // positioning
@@ -71,7 +69,7 @@ const styles = create({
     // dimensions
     width: {
       default: '90%',
-      [MEDIUM]: dynamicSizes.xl2,
+      [breakpoints.medium]: dynamicSizes.xl2,
     },
 
     // spacing

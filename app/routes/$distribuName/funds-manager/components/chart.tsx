@@ -14,7 +14,7 @@ import {
 import { useState } from 'react';
 import { useDismiss } from '@/app/hooks/event-listeners/use-dismiss';
 import { TertiaryText } from '@/app/components/text/tertiary-text';
-import { glass } from '@/app/styles/materials.stylex';
+import { glass } from '@/app/styles/materials';
 
 export function Chart({ status }: { status: FundsStatus }) {
   const [collapsed, setCollapsed] = useState(false);

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useOptionsContext } from './options-provider';
 import { MotionModal } from '../modals/motion-modal';
 import { motionPresets } from '../../motion/presets';
-import { glass } from '../../styles/materials.stylex';
+import { glass } from '../../styles/materials';
 import { create } from 'stylex';
 import {
   dynamicSizes,

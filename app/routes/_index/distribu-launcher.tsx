@@ -6,7 +6,7 @@ import {
   fontSizes,
 } from '@/app/styles/vars.stylex';
 import { create, props as style, keyframes } from 'stylex';
-import { elevation, reactiveElevation } from '@/app/styles/elevations.stylex';
+import { elevation, reactiveElevation } from '@/app/styles/elevations';
 import { useState } from 'react';
 import { DistribuCreationForm } from '@/app/components/distribu-creation-form';
 import { useDismiss } from '@/app/hooks/event-listeners/use-dismiss';

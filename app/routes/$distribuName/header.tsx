@@ -16,8 +16,8 @@ import {
   SwitchIcon,
 } from "@/app/components/icons";
 import { DistribuCreationForm } from "@/app/components/distribu-creation-form";
-import { elevation } from "@/app/styles/elevations.stylex";
-import { glass } from "@/app/styles/materials.stylex";
+import { elevation } from "@/app/styles/elevations";
+import { glass } from "@/app/styles/materials";
 import { create, props as style } from "stylex";
 import {
   borderRadius,

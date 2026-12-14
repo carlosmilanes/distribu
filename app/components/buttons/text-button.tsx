@@ -1,4 +1,4 @@
-import { elevation, reactiveElevation } from '@/app/styles/elevations.stylex';
+import { elevation, reactiveElevation } from '@/app/styles/elevations';
 import { Button, type ButtonProps } from '../core/button';
 import { create } from 'stylex';
 
