@@ -8,4 +8,6 @@ Change only what the requested update needs. If you must edit code you (Claude) 
 
 Make changes only when I explicitly ask. Questions, observations and "why" messages are not change requests.
 
+Report only problems, deviations from what we agreed, and decisions that need me. Never state passing checks, restate agreed changes before or after implementing them, or justify what was left untouched.
+
 If my prompt includes the "-q" flag, take no actions and make no changes: only answer my questions and help me think.
