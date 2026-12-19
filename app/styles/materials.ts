@@ -8,7 +8,7 @@ export const glass = create({
     backgroundColor: colors.regularGlass,
 
     // effects
-    // saturate counters the washed-out look blur gives to colors
-    backdropFilter: "blur(16px) saturate(140%)",
+    // saturation counters the washed-out look blur gives to colors
+    backdropFilter: 'blur(16px) saturate(140%)',
   },
 });
