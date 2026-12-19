@@ -36,7 +36,7 @@ export const colors = defineVars({
 
   regularGlass: {
     default: 'rgba(255, 255, 255, 0.1)',
-    [DARK]: 'rgba(0, 0, 0, 0.1)',
+    [DARK]: 'rgba(120, 124, 135, 0.4)',
   },
 
   glassHover: {
@@ -47,6 +47,11 @@ export const colors = defineVars({
   glassPressed: {
     default: 'rgba(0, 0, 0, 0.12)',
     [DARK]: 'rgba(255, 255, 255, 0.2)',
+  },
+
+  glassReflection: {
+    default: 'rgba(255, 255, 255, 0.6)',
+    [DARK]: 'rgba(255, 255, 255, 0.35)',
   },
 
   thickGlass: {
@@ -200,6 +205,13 @@ export const zIndices = defineConsts({
   elevated: '10',
   modal: '100',
   top: '1000',
+});
+
+/** Shape shared by every light reflection (see `lightReflection` and `glassReflection`) */
+export const reflection = defineConsts({
+  shadow: 'inset 0 0.5px 1px',
+  // how much white is mixed into the surface color
+  mix: '35%',
 });
 
 export const shadows = defineConsts({

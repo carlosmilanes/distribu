@@ -15,7 +15,7 @@ export function OptionsButton({
       onPress={onPress}
       styleProps={[
         styles.button,
-        lightReflection.ofColor(colors.tertiaryBackground),
+        lightReflection.tertiaryBackground,
         elevation.low,
         styleProps,
       ]}

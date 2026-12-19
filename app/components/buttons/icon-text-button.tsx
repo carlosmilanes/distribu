@@ -23,7 +23,7 @@ export function IconTextButton({
     <Button
       onPress={onPress}
       styleProps={[
-        lightReflection.ofColor(colors.primary),
+        lightReflection.primary,
         reactiveElevation.low,
         styles.base,
         styleProps,

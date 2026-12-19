@@ -17,7 +17,7 @@ export function PrimaryButton({
   return (
     <TextButton
       styleProps={[
-        lightReflection.ofColor(colors.primary),
+        lightReflection.primary,
         styles.button,
         styleProps,
       ]}

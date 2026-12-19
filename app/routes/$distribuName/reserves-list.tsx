@@ -66,7 +66,7 @@ function ReserveEntity({ reserve }: { reserve: Reserve }) {
       {...gestureProps}
       {...style(
         reactiveElevation.low,
-        lightReflection.ofColor(colors.secondaryBackground),
+        lightReflection.secondaryBackground,
         styles.reserve
       )}
     >
@@ -158,7 +158,7 @@ function UseButton() {
       onPress={() => {}}
       styleProps={[
         elevation.low,
-        lightReflection.ofColor(colors.secondaryBackground),
+        lightReflection.secondaryBackground,
         styles.useButton,
       ]}
       aria-label="Use reserve"
