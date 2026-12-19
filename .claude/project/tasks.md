@@ -4,7 +4,6 @@ Open tasks, highest priority first. Delete a task when it's done.
 
 - [ ] Fix `distribu-header.tsx`.
     - [ ] Fix DistribuSwitcher.
-        - [ ] Improve Switcher styles
         - [ ] Fix distribu creation modal
         - [ ] Fix animations
 
