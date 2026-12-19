@@ -40,8 +40,13 @@ export const colors = defineVars({
   },
 
   glassHover: {
-    default: 'rgba(255, 255, 255, 0.3)',
+    default: 'rgba(0, 0, 0, 0.06)',
     [DARK]: 'rgba(255, 255, 255, 0.1)',
+  },
+
+  glassPressed: {
+    default: 'rgba(0, 0, 0, 0.12)',
+    [DARK]: 'rgba(255, 255, 255, 0.2)',
   },
 
   thickGlass: {

@@ -19,8 +19,8 @@ const styles = create({
   base: {
     // positioning
     position: 'absolute',
-    top: fixedSizes.s3,
-    right: fixedSizes.s3,
+    top: fixedSizes.s2,
+    right: fixedSizes.s2,
 
     // colors
     backgroundColor: colors.secondaryBackground,
