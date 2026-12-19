@@ -59,6 +59,7 @@ type TransactionRowProps = {
   1. **Hooks** (custom hooks used by the component)
   2. **Helper functions** (utility functions used by the component)
   3. **Subcomponents** (in order of appearance in the parent component)
+- Dependencies include module-level values (e.g. `const MotionMenu = motion.create(Menu)`): put each right after the component that uses it, never in a separate block. Order sibling components by their first appearance in the parent's JSX.
 - **File structure order**: After all components and their dependencies are laid out hierarchically, follow with:
   1. **Types** (component prop types grouped together, one for each component)
 
