@@ -5,7 +5,7 @@ import { slugToDisplayName, createSlug } from '@/app/utils/slug';
 import { mockFundsData, mockReserves } from '@/data/mockData';
 import { ReservesList } from './reserves-list';
 import { FundsContextProvider } from '@/app/contexts/funds-context';
-import { Header } from './header';
+import { DistribuSwitcher } from './distribu-switcher';
 import { createDistribu } from '@/data/database/mutations/distribus';
 import { getDistribus } from '@/data/database/queries/distribus';
 import { setLastOpenedDistribuSlug } from '@/app/utils/last-opened-distribu';
@@ -55,7 +55,7 @@ export async function clientLoader({ params }: Route.LoaderArgs) {
 export default function Distribu({ loaderData }: Route.ComponentProps) {
   return (
     <FundsContextProvider fundsStatus={loaderData.fundsData.status}>
-      <Header
+      <DistribuSwitcher
         distribuName={loaderData.displayName}
         otherDistribus={loaderData.otherDistribus}
       />

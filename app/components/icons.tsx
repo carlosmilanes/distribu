@@ -7,6 +7,6 @@ export {
   PencilIcon as EditIcon,
   ArrowRightIcon as UseIcon,
   Cog6ToothIcon as SettingsIcon,
-  ChevronDownIcon,
+  ChevronDownIcon as ChevronDownIcon,
   ArrowsRightLeftIcon as SwitchIcon,
 } from '@heroicons/react/24/outline';
