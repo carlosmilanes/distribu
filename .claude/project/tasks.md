@@ -2,12 +2,12 @@
 
 Open tasks, highest priority first. Delete a task when it's done.
 
-- [ ] Fix `distribu-header.tsx`.
-    - [ ] Fix DistribuSwitcher.
-        - [ ] Fix distribu creation modal
-        - [ ] Fix animations
+- [x] Fix `distribu-header.tsx`.
+    - [ ] Abstract away "GlassyFloater (?)"
+    - [ ] Review `distribu-switcher`, `elevations.ts` and `materials.ts`.
+    - [ ]  
 
-- [ ] Study Options API migration to React Aria solutions in branch 'options-to-menu-trigger'
+- [ ] Study Options API migration to React Ari or CSS-based solutions in branch 'options-to-menu-trigger'
 
 - [ ] **Design Overhaul**: explore new design paradigms for the app.
     - [ ] Tidy up `designer` skill. It needs to read from a `design.md` containing my design preferences.
@@ -26,4 +26,4 @@ Open tasks, highest priority first. Delete a task when it's done.
 
 - [ ] **Deprecate Tailwind 4**: `tailwindcss` and `@tailwindcss/vite` are only used for base styles in `app/app.css` (`@theme` font, `@apply` on `html`/`body`) and utility classes in the error boundary in `app/root.tsx`. Migrate those to StyleX, then remove both packages and the vite plugin.
 
-- [ ] **Migrate `reactiveElevation` to the new StyleX pseudo-class syntax** [M]: `app/styles/elevations.ts` uses top-level `':hover'` / `':active'` blocks, which `@stylexjs/no-legacy-contextual-styles` and `valid-styles` flag (12 lint errors). Nest the conditions per property instead, e.g. `scale: { default: null, ':hover': 1.02, ':active': 0.98 }`, also inside `::before` / `::after`. Add `':active'` to the `transition` objects to keep the fast timing while pressed, then check hover/press in the browser.
+- [ ] **Remove unused tokens from `app/styles/vars.stylex.ts`**: no usages found for `colors.thinGlass`, `thickGlass`, `barBorder`, `vibrant`, `secondaryVibrant`, `tertiaryVibrant`, `quaternaryVibrant`, `alertBackground`, `alertBorder`, `warning`, `warningBackground`, `warningBorder`; `fixedSizes` `m4`, `l1`, `l2`, `l4`, `xl2`, `xl3`, `xl4`; `dynamicSizes` `m4`, `l1`, `l2`, `l4`, `xl1`, `xl3`, `xl4`; `fontWeights.regular`; `zIndices.behind`; `shadows.xxl`; `breakpoints.wide`. The size scales may be complete on purpose, so decide before deleting.
