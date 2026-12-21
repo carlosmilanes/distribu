@@ -34,7 +34,7 @@ export const colors = defineVars({
     [DARK]: 'rgba(0, 0, 0, 0.05)',
   },
 
-  regularGlass: {
+  glass: {
     default: 'rgba(255, 255, 255, 0.1)',
     [DARK]: 'rgba(120, 124, 135, 0.4)',
   },
@@ -49,9 +49,15 @@ export const colors = defineVars({
     [DARK]: 'rgba(255, 255, 255, 0.2)',
   },
 
-  glassReflection: {
+  glassHighlight: {
     default: 'rgba(255, 255, 255, 0.6)',
     [DARK]: 'rgba(255, 255, 255, 0.35)',
+  },
+
+  // edge highlight default colors
+  highlight: {
+    default: 'rgba(255, 255, 255, 0.5)',
+    [DARK]: 'rgba(255, 255, 255, 0.2)',
   },
 
   thickGlass: {
@@ -117,15 +123,6 @@ export const colors = defineVars({
   gray2: { default: '#AEAEB2', [DARK]: '#636366' },
   gray3: { default: '#C7C7CC', [DARK]: '#48484A' },
   gray4: { default: '#D1D1D6', [DARK]: '#3A3A3C' },
-});
-
-/** Backdrop filters that differ between light and dark mode. */
-export const filters = defineVars({
-  // brightens in dark mode so the glass edge pops, dims slightly in light mode
-  glassEdgeBrightness: {
-    default: 'brightness(0.96)',
-    [DARK]: 'brightness(1.2)',
-  },
 });
 
 /** Colors that stay the same in light and dark mode. */
@@ -207,17 +204,19 @@ export const zIndices = defineConsts({
   top: '1000',
 });
 
-/** Shape shared by every light reflection (see `lightReflection` and `glassReflection`) */
-export const reflection = defineConsts({
-  shadow: 'inset 0 0.5px 1px',
-  // how much white is mixed into the surface color
-  mix: '35%',
-});
-
 export const shadows = defineConsts({
   s: '0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)',
   m: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
   l: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
   xl: '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
   xxl: '0 25px 50px -12px rgb(0 0 0 / 0.25)',
+});
+
+/**
+Edge highlight shape (inset shadow and white mix), shared by the elevations and the solid-surface.
+*/
+export const highlightValues = defineConsts({
+  shadow: 'inset 0 0.5px 1px',
+  // how much white is mixed into the surface color
+  whiteMix: '35%',
 });

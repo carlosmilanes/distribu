@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { useOptionsContext } from './options-provider';
 import { MotionModal } from '../modals/motion-modal';
 import { motionPresets } from '../../motion/presets';
-import { glass } from '../../styles/materials';
+import { materials } from '../../styles/materials';
 import { create } from 'stylex';
 import {
   dynamicSizes,
@@ -38,7 +38,7 @@ export function OptionsModal({ children }: { children: ReactNode }) {
       initial={isContentInScreenUpperHalf ? 'fadeInUp' : 'fadeInDown'}
       animate="visible"
       transition={motionPresets.springy}
-      modalStyleProps={[glass.regular, styles.modal]}
+      modalStyleProps={[materials.glass, styles.modal]}
       dialogStyleProps={styles.dialog}
       style={{
         position: 'fixed',
@@ -90,8 +90,9 @@ const styles = create({
 
     // effects
     transition: 'scale 0.2s ease-in-out',
-    ':active': {
-      scale: 0.98,
+    scale: {
+      default: null,
+      ':active': 0.98,
     },
   },
   dialog: {

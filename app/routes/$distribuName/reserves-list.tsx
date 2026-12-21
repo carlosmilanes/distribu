@@ -11,8 +11,8 @@ import { findBasicPercentage } from '@/app/utils/findBasicPercentage';
 import {
   elevation,
   reactiveElevation,
-  lightReflection,
 } from '@/app/styles/elevations';
+import { lightReflection } from '@/app/styles/materials';
 import {
   colors,
   borderRadius,

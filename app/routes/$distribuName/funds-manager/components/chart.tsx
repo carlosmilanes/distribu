@@ -14,7 +14,7 @@ import {
 import { useState } from 'react';
 import { useDismiss } from '@/app/hooks/event-listeners/use-dismiss';
 import { TertiaryText } from '@/app/components/text/tertiary-text';
-import { glass } from '@/app/styles/materials';
+import { materials } from '@/app/styles/materials';
 
 export function Chart({ status }: { status: FundsStatus }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -22,7 +22,7 @@ export function Chart({ status }: { status: FundsStatus }) {
 
   return (
     <div
-      {...style(glass.regular, styles.base)}
+      {...style(materials.glass, styles.base)}
       ref={ref}
       onClick={() => setCollapsed(!collapsed)}
     >

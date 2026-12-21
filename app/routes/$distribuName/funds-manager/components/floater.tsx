@@ -9,7 +9,7 @@ import {
   zIndices,
 } from '@/app/styles/vars.stylex';
 import { reactiveElevation } from '@/app/styles/elevations';
-import { glass } from '@/app/styles/materials';
+import { materials } from '@/app/styles/materials';
 
 export function Floater({ isExpanded, setIsExpanded, children }: FloaterProps) {
   function handleDragUp(
@@ -23,7 +23,7 @@ export function Floater({ isExpanded, setIsExpanded, children }: FloaterProps) {
 
   return (
     <motion.div
-      {...style(reactiveElevation.medium, styles.base, glass.regular)}
+      {...style(reactiveElevation.medium, styles.base, materials.glass)}
       layoutDependency={isExpanded}
       layoutId='income-manager-floater'
       onClick={() => setIsExpanded(true)}

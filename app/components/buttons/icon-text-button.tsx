@@ -8,9 +8,9 @@ import {
   colors,
 } from '@/app/styles/vars.stylex';
 import {
-  lightReflection,
   reactiveElevation,
 } from '@/app/styles/elevations';
+import { lightReflection } from '@/app/styles/materials';
 
 export function IconTextButton({
   children,

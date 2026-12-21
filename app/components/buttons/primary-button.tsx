@@ -1,7 +1,7 @@
 import { type ButtonProps } from '@/app/components/core/button';
 import { TextButton } from './text-button';
 import { create } from 'stylex';
-import { lightReflection } from '@/app/styles/elevations';
+import { lightReflection } from '@/app/styles/materials';
 import {
   colors,
   dynamicSizes,
