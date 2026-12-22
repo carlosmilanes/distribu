@@ -59,7 +59,7 @@ function useAutoFocus() {
 }
 
 /**
-Submit button of the form, labeled "Let's go!".
+Submit button of the form, labeled "Create".
 */
 function SubmitButton({ disabled }: SubmitButtonProps) {
   return (
@@ -68,7 +68,7 @@ function SubmitButton({ disabled }: SubmitButtonProps) {
       isDisabled={disabled}
       styleProps={styles.button}
     >
-      Let's go!
+      Create
     </PrimaryButton>
   );
 }
