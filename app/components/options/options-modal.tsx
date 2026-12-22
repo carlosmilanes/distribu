@@ -14,7 +14,7 @@ import {
 /**
  * Options modal component that displays the actual options
  * This component is passed as a prop to OptionsProvider and should wrap individual option components
- * (EditOption, DeleteOption, OptionsSeparator, etc.)
+ * (EditOption, DeleteOption, Separator, etc.)
  *
  * Blocks interaction with other screen elements while displayed and handles positioning
  * based on screen location with animated entrance/exit

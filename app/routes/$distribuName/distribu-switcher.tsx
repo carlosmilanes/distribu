@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { Menu, MenuItem, Separator } from "react-aria-components";
+import { Menu, MenuItem } from "react-aria-components";
+import { Separator } from "@/app/components/core/separator";
 import { PrimaryText } from "@/app/components/text/primary-text";
 import { Button } from "@/app/components/core/button";
 import { TextButton } from "@/app/components/buttons/text-button";
@@ -159,9 +160,7 @@ function SwitchMenu({
           <AddIcon {...style(styles.itemIcon)} />
           New distribu
         </MenuItem>
-        {otherDistribus.length > 0 && (
-          <Separator {...style(styles.separator)} />
-        )}
+        {otherDistribus.length > 0 && <Separator />}
         {otherDistribus.map((distribu) => (
           <MenuItem
             key={distribu.slug}
@@ -375,15 +374,6 @@ const styles = create({
 
     // layout
     flexShrink: 0,
-  },
-  separator: {
-    // size
-    height: "0.5px",
-
-    // box
-    backgroundColor: colors.gray2,
-    borderWidth: 0,
-    marginBlock: fixedSizes.s1,
   },
   button: {
     // content

@@ -9,7 +9,7 @@
  *
  * USAGE PATTERN:
  * This component must be used together with OptionsModal. Individual option components 
- * (delete-option, edit-option, options-separator, etc.) should be wrapped inside OptionsModal.
+ * (delete-option, edit-option, etc.) should be wrapped inside OptionsModal.
  *
  * Example:
  * <OptionsProvider OptionsModal={MyOptionsModal}>
@@ -20,7 +20,7 @@
  *   return (
  *     <OptionsModal>
  *       <EditOption onSelect={() => {}} />
- *       <OptionsSeparator />
+ *       <Separator />
  *       <DeleteOption onSelect={() => {}} />
  *     </OptionsModal>
  *   );
