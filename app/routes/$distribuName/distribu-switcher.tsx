@@ -7,7 +7,7 @@ import { TextButton } from "@/app/components/buttons/text-button";
 import { CloseButton } from "@/app/components/buttons/close-button";
 import { AddIcon, ChevronDownIcon, SwitchIcon } from "@/app/components/icons";
 import { DistribuCreationForm } from "@/app/components/distribu-creation-form";
-import { elevation, reactiveElevation } from "@/app/styles/elevations";
+import { elevations, reactiveElevations } from "@/app/styles/elevations";
 import { materials } from "@/app/styles/materials";
 import { motion } from "motion/react";
 import { create, props as style } from "stylex";
@@ -99,7 +99,7 @@ function SwitchButton({ distribuName, onPress, ...morph }: SwitchButtonProps) {
       {...morph}
       aria-label={`Switch distribu, currently ${distribuName}`}
       styleProps={[
-        reactiveElevation.medium,
+        reactiveElevations.medium,
         materials.glass,
         styles.switchButton,
       ]}
@@ -130,7 +130,7 @@ function SwitchMenu({
       {...morph}
       ref={ref}
       {...style(
-        elevation.medium,
+        elevations.medium,
         materials.glass,
         styles.menuContainer,
       )}
@@ -244,7 +244,7 @@ function NewDistribuForm({ onClose, ...morph }: NewDistribuFormProps) {
       role="dialog"
       aria-label="New distribu"
       {...style(
-        elevation.medium,
+        elevations.medium,
         materials.glass,
         styles.formContainer,
       )}

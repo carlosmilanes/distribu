@@ -6,7 +6,7 @@ import {
   fontSizes,
 } from '@/app/styles/vars.stylex';
 import { create, props as style, keyframes } from 'stylex';
-import { elevation, reactiveElevation } from '@/app/styles/elevations';
+import { elevations, reactiveElevations } from '@/app/styles/elevations';
 import { useState } from 'react';
 import { DistribuCreationForm } from '@/app/components/distribu-creation-form';
 import { useDismiss } from '@/app/hooks/event-listeners/use-dismiss';
@@ -51,7 +51,7 @@ function CreationButton({ pressHandler, ...morph }: CreationButtonProps) {
   return (
     <MotionButton
       {...morph}
-      styleProps={[reactiveElevation.low, styles.sharedContainer, styles.button]}
+      styleProps={[reactiveElevations.low, styles.sharedContainer, styles.button]}
       onPress={pressHandler}
     >
       <DancingLights />
@@ -98,7 +98,7 @@ function CreationForm({ dismissHandler, ...morph }: CreationFormProps) {
     <motion.div
       {...morph}
       ref={ref}
-      {...style(elevation.medium, styles.sharedContainer)}
+      {...style(elevations.medium, styles.sharedContainer)}
     >
       <DancingLights />
       <DistribuCreationForm styleProps={styles.form} />

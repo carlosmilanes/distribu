@@ -2,8 +2,8 @@ import { Button, type ButtonProps } from '@/app/components/core/button';
 import { OptionsIcon } from '@/app/components/icons';
 import { create, props as style, type StyleXStyles } from 'stylex';
 import { borderRadius, colors, dynamicSizes } from '@/app/styles/vars.stylex';
-import { elevation } from '@/app/styles/elevations';
-import { lightReflection } from '@/app/styles/materials';
+import { elevations } from '@/app/styles/elevations';
+import { lightReflections } from '@/app/styles/materials';
 import type { PressEvent } from 'react-aria-components';
 
 export function OptionsButton({
@@ -16,8 +16,8 @@ export function OptionsButton({
       onPress={onPress}
       styleProps={[
         styles.button,
-        lightReflection.tertiaryBackground,
-        elevation.low,
+        lightReflections.tertiaryBackground,
+        elevations.low,
         styleProps,
       ]}
       {...rest}

@@ -9,10 +9,10 @@ import { useOptionsContext } from '@/app/components/options/options-provider';
 import { useFunds } from '@/app/contexts/funds-context';
 import { findBasicPercentage } from '@/app/utils/findBasicPercentage';
 import {
-  elevation,
-  reactiveElevation,
+  elevations,
+  reactiveElevations,
 } from '@/app/styles/elevations';
-import { lightReflection } from '@/app/styles/materials';
+import { lightReflections } from '@/app/styles/materials';
 import {
   colors,
   borderRadius,
@@ -65,8 +65,8 @@ function ReserveEntity({ reserve }: { reserve: Reserve }) {
       ref={contentRef}
       {...gestureProps}
       {...style(
-        reactiveElevation.low,
-        lightReflection.secondaryBackground,
+        reactiveElevations.low,
+        lightReflections.secondaryBackground,
         styles.reserve
       )}
     >
@@ -157,8 +157,8 @@ function UseButton() {
     <Button
       onPress={() => {}}
       styleProps={[
-        elevation.low,
-        lightReflection.secondaryBackground,
+        elevations.low,
+        lightReflections.secondaryBackground,
         styles.useButton,
       ]}
       aria-label="Use reserve"

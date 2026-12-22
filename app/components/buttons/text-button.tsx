@@ -1,4 +1,4 @@
-import { elevation, reactiveElevation } from '@/app/styles/elevations';
+import { elevations, reactiveElevations } from '@/app/styles/elevations';
 import { Button, type ButtonProps } from '../core/button';
 import { create } from 'stylex';
 
@@ -11,7 +11,7 @@ export const TextButton = ({
   return (
     <Button
       styleProps={[
-        isDisabled ? elevation.low : reactiveElevation.low,
+        isDisabled ? elevations.low : reactiveElevations.low,
         styles.button,
         isDisabled && styles.disabled,
         styleProps,

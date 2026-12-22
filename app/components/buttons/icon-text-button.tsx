@@ -8,9 +8,9 @@ import {
   colors,
 } from '@/app/styles/vars.stylex';
 import {
-  reactiveElevation,
+  reactiveElevations,
 } from '@/app/styles/elevations';
-import { lightReflection } from '@/app/styles/materials';
+import { lightReflections } from '@/app/styles/materials';
 
 export function IconTextButton({
   children,
@@ -23,8 +23,8 @@ export function IconTextButton({
     <Button
       onPress={onPress}
       styleProps={[
-        lightReflection.primary,
-        reactiveElevation.low,
+        lightReflections.primary,
+        reactiveElevations.low,
         styles.base,
         styleProps,
       ]}

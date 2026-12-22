@@ -7,7 +7,7 @@ import {
 import { create, props as style, type StyleXStyles } from 'stylex';
 import { colors, borderRadius, dynamicSizes } from '@/app/styles/vars.stylex';
 import { CloseButton } from '../buttons/close-button';
-import { elevation } from '@/app/styles/elevations';
+import { elevations } from '@/app/styles/elevations';
 
 // TODO: provide for Motion animations or just 'morphing' animations from 'trigger' for that matter
 
@@ -30,7 +30,7 @@ export function Modal({
       {...style(overlayStyleProps)}
     >
       <AriaModal
-        {...style(elevation.high, styles.modal, modalStyleProps)}
+        {...style(elevations.high, styles.modal, modalStyleProps)}
         {...otherProps}
       >
         <Dialog {...style(dialogStyleProps)}>

@@ -6,7 +6,7 @@ Edge highlight for solid surfaces, a lighter shade of the surface's own color.
 The variants are named after the color token of the surface they go on.
 Their shape comes from the shared `highlightValues` consts, so tweaking it there tweaks all of them.
 */
-export const lightReflection = create({
+export const lightReflections = create({
   primary: {
     boxShadow: `${highlightValues.shadow} color-mix(in oklab, ${colors.primary}, white ${highlightValues.whiteMix})`,
   },
@@ -27,7 +27,7 @@ export const lightReflection = create({
 
 /**
 Surface looks: fill and blur, plus the edge highlight color (`colors.highlight`) that elevations draw.
-Elevation stays with the caller, e.g. `style(elevation.medium, materials.glass, styles.x)`.
+Elevation stays with the caller, e.g. `style(elevations.medium, materials.glass, styles.x)`.
 */
 export const materials = create({
   /** Frosted surface look */

@@ -4,7 +4,7 @@ import { colors, highlightValues, shadows } from './vars.stylex';
 // edge highlight in the color the element's material set
 const highlightEffect = `${highlightValues.shadow} ${colors.highlight}`;
 
-export const elevation = create({
+export const elevations = create({
   low: {
     // anchors the absolutely positioned ::before shadow to this element
     position: 'relative',
@@ -61,8 +61,13 @@ export const elevation = create({
   },
 });
 
-/* eslint-disable @stylexjs/no-unused -- keys are read through the cast export below */
-const reactiveElevationStyles = create({
+/**
+Reactive elevation styles that provide hover and active state animations with shadow transitions.
+
+**Warning**: If `overflow: hidden` is applied to the same element, the elevation effect will not be shown
+since the pseudo-element shadows extend beyond the element bounds and will be clipped.
+*/
+export const reactiveElevations = allowPseudoElementConditions(create({
   low: {
     position: 'relative',
     boxShadow: highlightEffect,
@@ -173,23 +178,12 @@ const reactiveElevationStyles = create({
       borderRadius: 'inherit',
     },
   },
-});
-
-/* eslint-enable @stylexjs/no-unused */
-
-// StyleXStyles types '::before' and '::after' as flat CSS properties, so it rejects
-// conditions inside them (e.g. opacity: { ':hover': 0 }), even though StyleX compiles them.
-// The cast re-labels the type to get past that; nothing changes at runtime.
-// ESLint can't follow the object through the cast, so without the disable above
-// it would report every key as unused.
+}));
 
 /**
-Reactive elevation styles that provide hover and active state animations with shadow transitions.
-
-**Warning**: If `overflow: hidden` is applied to the same element, the elevation effect will not be shown
-since the pseudo-element shadows extend beyond the element bounds and will be clipped.
+Re-types styles so that conditions inside '::before' and '::after' are accepted: `StyleXStyles` types them as flat CSS properties, though StyleX compiles them.
+Nothing changes at runtime.
 */
-export const reactiveElevation = reactiveElevationStyles as unknown as Record<
-  keyof typeof reactiveElevationStyles,
-  StyleXStyles
->;
+function allowPseudoElementConditions<T extends object>(styles: T) {
+  return styles as unknown as Record<keyof T, StyleXStyles>;
+}
