@@ -2,10 +2,7 @@
 
 Open tasks, highest priority first. Delete a task when it's done.
 
-- [x] Fix `distribu-header.tsx`.
-    - [ ] Abstract away "GlassyFloater (?)"
-    - [ ] Review `distribu-switcher`, `elevations.ts` and `materials.ts`.
-    - [ ]  
+- [ ] **Merge the motion presets**: `app/motion/presets.ts` exports `motionPresets`, `layoutTransitions` and `fadeTransitions` separately. Merge them into a single exported variable and update the imports. Delete the commented-out `smooth` and `snappy` variants, which are unlikely to be added.
 
 - [ ] Study Options API migration to React Ari or CSS-based solutions in branch 'options-to-menu-trigger'
 
@@ -25,5 +22,7 @@ Open tasks, highest priority first. Delete a task when it's done.
 - [ ] **Replace mock data on the distribu page**: `app/routes/distribus_.$distribuName/route.tsx` imports `data/mockData.ts`, so a new distribu shows made-up reserves and funds. Confirm and wire it to the database queries.
 
 - [ ] **Deprecate Tailwind 4**: `tailwindcss` and `@tailwindcss/vite` are only used for base styles in `app/app.css` (`@theme` font, `@apply` on `html`/`body`) and utility classes in the error boundary in `app/root.tsx`. Migrate those to StyleX, then remove both packages and the vite plugin.
+    - [ ] Replace Tailwind's reset (preflight, also loaded by `@import "tailwindcss"`) with our own in plain CSS, since StyleX can't define global styles. Without it, spacing and borders change across the app.
+    - [ ] Decide how the reset treats `<hr>`. Preflight gives it a 1px top border in the text color. The divider in `individual-income.tsx` gets its line only from that, while a divider drawn with `height` and `backgroundColor` needs `borderWidth: 0` to hide it (browsers' default `<hr>` has a border too). Inside a React Aria `Menu`, `Separator` renders a `div`, so it doesn't need it.
 
 - [ ] **Remove unused tokens from `app/styles/vars.stylex.ts`**: no usages found for `colors.thinGlass`, `thickGlass`, `barBorder`, `vibrant`, `secondaryVibrant`, `tertiaryVibrant`, `quaternaryVibrant`, `alertBackground`, `alertBorder`, `warning`, `warningBackground`, `warningBorder`; `fixedSizes` `m4`, `l1`, `l2`, `l4`, `xl2`, `xl3`, `xl4`; `dynamicSizes` `m4`, `l1`, `l2`, `l4`, `xl1`, `xl3`, `xl4`; `fontWeights.regular`; `zIndices.behind`; `shadows.xxl`; `breakpoints.wide`. The size scales may be complete on purpose, so decide before deleting.
