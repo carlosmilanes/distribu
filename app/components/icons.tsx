@@ -8,5 +8,4 @@ export {
   ArrowRightIcon as UseIcon,
   Cog6ToothIcon as SettingsIcon,
   ChevronDownIcon as ChevronDownIcon,
-  ArrowsRightLeftIcon as SwitchIcon,
 } from '@heroicons/react/24/outline';

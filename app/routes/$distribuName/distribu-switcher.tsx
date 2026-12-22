@@ -6,7 +6,7 @@ import { PrimaryText } from "@/app/components/text/primary-text";
 import { Button } from "@/app/components/core/button";
 import { TextButton } from "@/app/components/buttons/text-button";
 import { CloseButton } from "@/app/components/buttons/close-button";
-import { AddIcon, ChevronDownIcon, SwitchIcon } from "@/app/components/icons";
+import { AddIcon, ChevronDownIcon } from "@/app/components/icons";
 import { DistribuCreationForm } from "@/app/components/distribu-creation-form";
 import { elevations, reactiveElevations } from "@/app/styles/elevations";
 import { materials } from "@/app/styles/materials";
@@ -30,9 +30,9 @@ import {
 /**
 Dropdown anchored on a pill button showing the current distribu's name and a caret. Always offers "New distribu", plus an entry for each other existing distribu to switch to.
 
-The button, the menu and the creation form swap places and morph into each other (see `useMorph`), so the menu grows from the button to wrap the options while the name and caret stay in place. Picking "New distribu" morphs the menu into the form. Opens on release.
+The button, the menu and the creation form swap places and morph into each other (see `useMorph`), so the menu grows from the button to wrap the options while the name and caret stay in place. Picking "New distribu" morphs the menu into the form.
 
-Fixed to the top-left corner, out of the page flow, so the open menu overlays the content instead of pushing it down.
+Fixed to the top-left corner, out of the page flow.
 */
 export function DistribuSwitcher({
   distribuName,
@@ -79,7 +79,7 @@ function useSwitcherView(distribuName: string) {
   const [view, setView] = useState<SwitcherView>("button");
   const [shownDistribuName, setShownDistribuName] = useState(distribuName);
 
-  // adjusting state while rendering, instead of in an effect, avoids a frame with the stale view
+  // adjusting state while rendering, avoids a frame with the stale view
   if (shownDistribuName !== distribuName) {
     setShownDistribuName(distribuName);
     setView("button");
@@ -104,8 +104,8 @@ function SwitchButton({ distribuName, onPress, ...morph }: SwitchButtonProps) {
       {...morph}
       aria-label={`Switch distribu, currently ${distribuName}`}
       styleProps={[
-        reactiveElevations.medium,
         materials.glass,
+        reactiveElevations.medium,
         styles.switchButton,
       ]}
       onPress={onPress}
@@ -134,11 +134,7 @@ function SwitchMenu({
     <motion.div
       {...morph}
       ref={ref}
-      {...style(
-        elevations.medium,
-        materials.glass,
-        styles.menuContainer,
-      )}
+      {...style(elevations.medium, materials.glass, styles.menuContainer)}
     >
       <MenuCloseButton
         distribuName={distribuName}
@@ -157,7 +153,7 @@ function SwitchMenu({
           }}
           className={itemClassName}
         >
-          <AddIcon {...style(styles.itemIcon)} />
+          <AddIcon {...style(styles.addIcon)} />
           New distribu
         </MenuItem>
         {otherDistribus.length > 0 && <Separator />}
@@ -170,7 +166,6 @@ function SwitchMenu({
             }}
             className={itemClassName}
           >
-            <SwitchIcon {...style(styles.itemIcon)} />
             {distribu.name}
           </MenuItem>
         ))}
@@ -243,11 +238,7 @@ function NewDistribuForm({ onClose, ...morph }: NewDistribuFormProps) {
       ref={ref}
       role="dialog"
       aria-label="New distribu"
-      {...style(
-        elevations.medium,
-        materials.glass,
-        styles.formContainer,
-      )}
+      {...style(elevations.medium, materials.glass, styles.formContainer)}
     >
       <CloseButton onPress={onClose} />
       <motion.div {...morphContentProps}>
@@ -262,7 +253,7 @@ type DistribuSwitcherProps = {
   otherDistribus: OtherDistribu[];
 };
 
-export type OtherDistribu = {
+type OtherDistribu = {
   name: string;
   slug: string;
 };
@@ -367,7 +358,7 @@ const styles = create({
     // box
     backgroundColor: colors.glassPressed,
   },
-  itemIcon: {
+  addIcon: {
     // size
     width: menuIconSize,
     height: menuIconSize,
