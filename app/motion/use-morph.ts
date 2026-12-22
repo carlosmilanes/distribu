@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { type MotionProps } from 'motion/react';
-import { layoutTransitions } from '@/app/motion/presets';
+import { fadeTransitions, layoutTransitions } from '@/app/motion/presets';
 
 /**
 Generates the shared props that morph two components into each other.
@@ -15,6 +15,16 @@ export function useMorph({
 
   return { layoutId, transition };
 }
+
+/**
+Props for a direct child of a morphing element: counter-scales it and fades it in shortly after it mounts.
+*/
+export const morphContentProps = {
+  layout: 'position',
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  transition: fadeTransitions.delayed,
+} satisfies MotionProps;
 
 type UseMorphOptions = {
   /** Layout transition preset from `@/app/motion/presets` */

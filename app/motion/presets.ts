@@ -27,3 +27,8 @@ export const layoutTransitions = {
   //   smooth: { layout: motionPresets.smooth },
   //   snappy: { layout: motionPresets.snappy },
 } as const;
+
+// Fade-in timing for the content of morphing elements
+export const fadeTransitions = {
+  delayed: { delay: 0.1, duration: 0.2 },
+} as const;

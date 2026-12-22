@@ -12,7 +12,11 @@ import { materials } from "@/app/styles/materials";
 import { motion } from "motion/react";
 import { create, props as style } from "stylex";
 import { useDismiss } from "@/app/hooks/event-listeners/use-dismiss";
-import { useMorph, type MorphProps } from "@/app/motion/use-morph";
+import {
+  morphContentProps,
+  useMorph,
+  type MorphProps,
+} from "@/app/motion/use-morph";
 import {
   borderRadius,
   colors,
@@ -140,12 +144,9 @@ function SwitchMenu({
         onPress={onClose}
       />
       <MotionMenu
-        layout="position"
+        {...morphContentProps}
         autoFocus
         aria-label="Distribus"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.1, duration: 0.2 }}
         {...style(styles.menu)}
       >
         <MenuItem
@@ -250,12 +251,7 @@ function NewDistribuForm({ onClose, ...morph }: NewDistribuFormProps) {
       )}
     >
       <CloseButton onPress={onClose} />
-      <motion.div
-        layout="position"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.1, duration: 0.2 }}
-      >
+      <motion.div {...morphContentProps}>
         <DistribuCreationForm />
       </motion.div>
     </motion.div>

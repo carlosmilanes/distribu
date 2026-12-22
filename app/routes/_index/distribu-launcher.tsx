@@ -12,7 +12,11 @@ import { DistribuCreationForm } from '@/app/components/distribu-creation-form';
 import { useDismiss } from '@/app/hooks/event-listeners/use-dismiss';
 import { MotionButton } from '@/app/components/buttons/motion-button';
 import { motion } from 'motion/react';
-import { useMorph, type MorphProps } from '@/app/motion/use-morph';
+import {
+  morphContentProps,
+  useMorph,
+  type MorphProps,
+} from '@/app/motion/use-morph';
 
 /**
 Launches the distribu-creation flow: a prominent button that morphs into the creation form when pressed, and back when dismissed.
@@ -75,14 +79,17 @@ function DancingLights() {
 }
 
 /**
-Plus icon and label of the creation button.
+Plus icon and label of the creation button. Fades in and stays undistorted while the button morphs (see `morphContentProps`).
 */
 function ButtonContent() {
   return (
-    <div {...style(styles.buttonContent)}>
+    <motion.div
+      {...morphContentProps}
+      {...style(styles.buttonContent)}
+    >
       <AddIcon aria-hidden {...style(styles.addIcon)} />
       Create Distribu
-    </div>
+    </motion.div>
   );
 }
 
@@ -101,7 +108,13 @@ function CreationForm({ dismissHandler, ...morph }: CreationFormProps) {
       {...style(elevations.medium, styles.sharedContainer)}
     >
       <DancingLights />
-      <DistribuCreationForm styleProps={styles.form} />
+      {/* the wrapper takes the styles, so the form stays above the lights while fading */}
+      <motion.div
+        {...morphContentProps}
+        {...style(styles.form)}
+      >
+        <DistribuCreationForm />
+      </motion.div>
     </motion.div>
   );
 }
