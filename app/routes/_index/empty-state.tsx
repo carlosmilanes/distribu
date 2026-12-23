@@ -6,7 +6,7 @@ import {
 } from '@/app/styles/vars.stylex';
 import { create, props as style } from 'stylex';
 import { DistribuLauncher } from './distribu-launcher';
-import { layoutTransitions } from '@/app/motion/presets';
+import { transitions } from '@/app/motion/transitions';
 import { LayoutGroup, motion } from 'motion/react';
 
 /**
@@ -33,7 +33,7 @@ function StartText() {
   return (
     <motion.div
       layout
-      transition={layoutTransitions.springy}
+      transition={transitions.springyLayout}
     >
       <h1 {...style(styles.emptyTitle)}>No Distribus Here</h1>
       <p {...style(styles.emptyDescription)}>Get started by creating one</p>

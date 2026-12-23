@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { type MotionProps } from 'motion/react';
-import { fadeTransitions, layoutTransitions } from '@/app/motion/presets';
+import { transitions } from '@/app/motion/transitions';
 
 /**
 Generates the shared props that morph two components into each other.
@@ -9,7 +9,7 @@ The `layoutId` is unique per call, so several morphs can coexist.
 Only one component with these props should be rendered at a time.
 */
 export function useMorph({
-  transition = layoutTransitions.springy,
+  transition = transitions.springyLayout,
 }: UseMorphOptions = {}): MorphProps {
   const layoutId = useId();
 
@@ -23,11 +23,11 @@ export const morphContentProps = {
   layout: 'position',
   initial: { opacity: 0 },
   animate: { opacity: 1 },
-  transition: fadeTransitions.delayed,
+  transition: transitions.fadeIn,
 } satisfies MotionProps;
 
 type UseMorphOptions = {
-  /** Layout transition preset from `@/app/motion/presets` */
+  /** Layout transition from `@/app/motion/transitions` */
   transition?: MotionProps['transition'];
 };
 

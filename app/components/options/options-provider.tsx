@@ -38,7 +38,7 @@ import {
 } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { create, props as style } from 'stylex';
-import { motionPresets } from '@/app/motion/presets';
+import { transitions } from '@/app/motion/transitions';
 import { useIsElementInScreenUpperHalf } from '@/app/hooks/use-is-element-in-screen-upper-half';
 import {
   useElementOffsets,
@@ -145,7 +145,7 @@ function ContentLifter({ children, optionsRevealed }: ContentLifterProps) {
     <motion.div
       animate={optionsRevealed ? setLiftVariant() : 'default'}
       variants={contentVariants}
-      transition={motionPresets.springy}
+      transition={transitions.springy}
       {...style(styles.lifter(optionsRevealed))}
     >
       {children}

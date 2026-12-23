@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useOptionsContext } from './options-provider';
 import { MotionModal } from '../modals/motion-modal';
-import { motionPresets } from '../../motion/presets';
+import { transitions } from '../../motion/transitions';
 import { materials } from '../../styles/materials';
 import { create } from 'stylex';
 import {
@@ -37,7 +37,7 @@ export function OptionsModal({ children }: { children: ReactNode }) {
       variants={animationVariants}
       initial={isContentInScreenUpperHalf ? 'fadeInUp' : 'fadeInDown'}
       animate="visible"
-      transition={motionPresets.springy}
+      transition={transitions.springy}
       modalStyleProps={[materials.glass, styles.modal]}
       dialogStyleProps={styles.dialog}
       style={{
