@@ -2,9 +2,7 @@
 
 Open tasks, highest priority first. Delete a task when it's done.
 
-- [ ] **Merge the motion presets**: `app/motion/presets.ts` exports `motionPresets`, `layoutTransitions` and `fadeTransitions` separately. Merge them into a single exported variable and update the imports. Delete the commented-out `smooth` and `snappy` variants, which are unlikely to be added.
-
-- [ ] Study Options API migration to React Ari or CSS-based solutions in branch 'options-to-menu-trigger'
+- [ ] Study Options API migration to React Aria or CSS-based solutions in branch 'options-to-menu-trigger'
 
 - [ ] **Design Overhaul**: explore new design paradigms for the app.
     - [ ] Tidy up `designer` skill. It needs to read from a `design.md` containing my design preferences.
